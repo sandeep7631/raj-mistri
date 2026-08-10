@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root { --cream: #f8ead4; --yellow: #f4bd65; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--cream); background: #18120d; font-family: Arial, Helvetica, sans-serif; }
+button, select { font: inherit; }
+
+.worksite { min-height: 100svh; overflow: hidden; background: #18120d; }
+.grain { position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: .13; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.scene { position: relative; isolation: isolate; min-height: 620px; height: 100svh; overflow: hidden; background: #8c421c url("/images/dihadi.jpg") center / cover no-repeat; }
+.scene-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(19,11,7,.86), rgba(24,13,9,.48) 42%, rgba(24,13,9,.08) 70%), linear-gradient(0deg, rgba(17,10,7,.58), transparent 42%); }
+
+.brand { color: inherit; text-decoration: none; font-family: Impact, Haettenschweiler, sans-serif; font-size: 25px; letter-spacing: .04em; }
+.brand span { margin-left: 2px; vertical-align: top; font: 10px Arial; }
+.clean-brand { position: absolute; top: 38px; left: clamp(22px, 4vw, 68px); z-index: 5; }
+.playlist-link { position: absolute; top: 42px; right: clamp(22px, 4vw, 68px); z-index: 5; color: var(--cream); font-size: 10px; letter-spacing: .16em; text-decoration: none; }
+.playlist-link:hover { color: var(--yellow); }
+
+.scene-copy { position: absolute; top: 42%; left: clamp(22px, 7vw, 115px); z-index: 2; max-width: 520px; transform: translateY(-50%); }
+.site-title { margin: 0; font-family: "Nirmala UI", Arial, sans-serif; font-size: clamp(44px, 5vw, 82px); font-weight: 800; line-height: 1.3; letter-spacing: -.06em; text-shadow: 4px 5px 0 rgba(43,19,11,.28); }
+.site-title strong { color: var(--yellow); font-weight: 800; }
+
+.site-talk { position: absolute; bottom: 154px; left: clamp(22px, 3vw, 52px); z-index: 5; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid rgba(248,234,212,.6); border-radius: 999px; color: var(--cream); background: rgba(33,20,13,.5); cursor: pointer; font-size: 10px; letter-spacing: .08em; backdrop-filter: blur(8px); }
+.site-talk:hover { background: rgba(244,189,101,.16); }
+.site-talk span { display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; color: #2a160d; background: var(--cream); font-size: 9px; }
+
+/* --- Increased Size for Bottom Right Hindi Note --- */
+.scene-note { position: absolute; right: clamp(22px, 6vw, 90px); bottom: 82px; z-index: 2; width: 240px; padding: 18px 0; border-top: 1px solid rgba(250,234,210,.7); border-bottom: 1px solid rgba(250,234,210,.4); font-size: 13px; font-weight: 600; letter-spacing: .18em; text-align: center; text-transform: uppercase; color: var(--cream); }
+.youtube-hidden { position: fixed; top: -250px; left: -250px; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
+
+/* --- Audio Player Styling --- */
+.dihadi-player { position: absolute; bottom: 24px; left: 50%; z-index: 20; display: flex; flex-direction: column; width: min(680px, calc(100% - 32px)); gap: 10px; padding: 14px 20px; transform: translateX(-50%); border: 1px solid rgba(248,234,212,.38); border-radius: 28px; background: rgba(34,20,13,.75); backdrop-filter: blur(14px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+.player-top { display: flex; align-items: center; gap: 22px; width: 100%; }
+.track-select-wrap { min-width: 0; flex: 1; position: relative; }
+.track-label { display: block; margin-bottom: 4px; color: var(--yellow); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* --- Custom Styled Dropdown --- */
+.custom-dropdown { position: relative; width: 100%; }
+.dropdown-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 0; background: transparent; color: var(--cream); cursor: pointer; text-align: left; padding: 0; outline: none; }
+.dropdown-title { font-size: 13px; font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropdown-arrow { font-size: 12px; margin-left: 8px; transition: transform 0.2s ease; opacity: 0.8; }
+.dropdown-arrow.open { transform: rotate(180deg); }
+
+.dropdown-menu { position: absolute; bottom: calc(100% + 12px); left: 0; width: 100%; max-height: 220px; overflow-y: auto; background: rgba(24, 15, 10, 0.95); border: 1px solid rgba(248,234,212,0.25); border-radius: 12px; backdrop-filter: blur(16px); z-index: 50; padding: 6px; box-shadow: 0 -8px 24px rgba(0,0,0,0.6); }
+.dropdown-item { width: 100%; padding: 8px 12px; background: transparent; border: 0; color: var(--cream); font-size: 12px; text-align: left; cursor: pointer; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; transition: background 0.15s ease; }
+.dropdown-item:hover { background: rgba(244, 189, 101, 0.2); color: var(--yellow); }
+.dropdown-item.active { background: rgba(244, 189, 101, 0.3); color: var(--yellow); font-weight: bold; }
+.track-no { opacity: 0.7; font-size: 11px; margin-right: 4px; }
+
+/* --- Player Buttons --- */
+.player-buttons { display: flex; align-items: center; gap: 7px; }
+.player-buttons button { width: 32px; height: 32px; border: 0; color: var(--cream); background: transparent; cursor: pointer; font-size: 10px; }
+.player-buttons button:disabled { cursor: wait; opacity: .45; }
+.player-buttons .main-play { width: 42px; height: 42px; border: 1px solid var(--cream); border-radius: 50%; font-size: 14px; }
+.player-buttons .main-play:hover { color: #24160f; background: var(--cream); }
+
+/* --- Progress / Seek Bar --- */
+.progress-container { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 2px; }
+.time-display { font-size: 10px; color: var(--cream); opacity: 0.8; font-family: monospace; min-width: 32px; text-align: center; }
+.seek-slider { flex: 1; height: 4px; appearance: none; -webkit-appearance: none; background: rgba(248,234,212,0.25); border-radius: 4px; outline: none; cursor: pointer; }
+.seek-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); cursor: pointer; border: 1px solid rgba(0,0,0,0.5); }
+.seek-slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); cursor: pointer; border: 1px solid rgba(0,0,0,0.5); }
+
+@media (max-width: 640px) {
+  .scene { background-position: 60% center; }
+  .clean-brand { top: 26px; }
+  .playlist-link { top: 29px; font-size: 8px; }
+  .scene-copy { top: 43%; }
+  .site-title { font-size: clamp(38px, 11vw, 62px); line-height: 1.1; }
+  .site-talk { bottom: 120px; left: 22px; }
+  .scene-note { display: none; }
+  .dihadi-player { bottom: 16px; padding: 10px 14px; gap: 6px; }
+}
