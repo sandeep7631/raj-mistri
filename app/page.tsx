@@ -215,7 +215,7 @@ export default function Home() {
         <div className="scene-shade" aria-hidden="true" />
 
         <a className="brand clean-brand" href="#home" aria-label="Dihadi home">
-          DIHADI<span>®</span>
+          DIHADI
         </a>
 
         <a
@@ -229,7 +229,7 @@ export default function Home() {
 
         <button className="site-talk" onClick={toggleTalk}>
           <span>{talkPlaying ? "Ⅱ" : "◖"}</span>
-          {talkPlaying ? "बातचीत रोक दो" : "साइट की बात सुनो"}
+          {talkPlaying ? "बातचीत रोक दो" : "का हो भईया!"}
         </button>
 
         <div className="scene-copy">
@@ -245,12 +245,10 @@ export default function Home() {
         <audio ref={talkAudio} src="/audio/site-talk.mp3" onEnded={() => setTalkPlaying(false)} />
 
         <div className="dihadi-player">
-          {/* Top Row: Track Title & Control Buttons */}
           <div className="player-top">
             <div className="track-select-wrap">
               <span className="track-label">अब बज रहा है</span>
 
-              {/* Custom Styled Dropdown */}
               <div className="custom-dropdown">
                 <button
                   type="button"
@@ -303,7 +301,6 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Bottom Row: Seek Bar & Duration display */}
           <div className="progress-container">
             <span className="time-display">{formatTime(currentTime)}</span>
             <input
@@ -317,6 +314,10 @@ export default function Home() {
             />
             <span className="time-display">{formatTime(duration)}</span>
           </div>
+        </div>
+
+        <div className="site-copyright">
+          © {new Date().getFullYear()} Sandeep Ranjan. All rights reserved.
         </div>
       </section>
     </main>
