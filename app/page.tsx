@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const PLAYLIST_ID = "PLVCunFqPPOVTI9BNs-_IQwUlxU3A1ctu_";
+const PLAYLIST_ID = "PLc7jlUmI3Tqw";
 
 type Track = { id: string; title: string };
 
